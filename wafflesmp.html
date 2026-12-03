@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WaffleSMP – A Minecraft Eaglercraft SMP</title>
+<meta name="description" content="WaffleSMP is a cozy, community-first Minecraft Eaglercraft survival server. Join our Discord and be first in line when the server opens.">
+<meta name="theme-color" content="#ff8a1f">
+<meta property="og:title" content="WaffleSMP – A Eaglercraft SMP">
+<meta property="og:description" content="Golden, crispy, community-first survival. Join the Discord and get ready for launch.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WaffleSMP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='4' width='56' height='56' rx='14' fill='%23ffb53d' stroke='%23b35a0a' stroke-width='4'/><path d='M22 10v44M42 10v44M10 22h44M10 42h44' stroke='%23d9791a' stroke-width='4'/><rect x='24' y='24' width='16' height='14' rx='4' fill='%23fff3a8'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"WaffleSMP","description":"A Minecraft Eaglercraft SMP community."}</script>
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--bg1:#ffb347;--bg2:#ff7a18;--ink:#3b1d08;--muted:#6f4524;--card:#fff6e0;--card2:#ffe3a3;--line:rgba(59,29,8,.14);--org:#ff8a1f;--navbg:rgba(255,168,64,.85);--pat:rgba(150,60,0,.11);--shadow:rgba(110,45,0,.4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2c1509;--bg2:#120a05;--ink:#fff1d6;--muted:#e0b98a;--card:#3a2010;--card2:#4d2b13;--line:rgba(255,220,170,.15);--navbg:rgba(28,14,6,.85);--pat:rgba(255,160,60,.07);--shadow:rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg1:#2c1509;--bg2:#120a05;--ink:#fff1d6;--muted:#e0b98a;--card:#3a2010;--card2:#4d2b13;--line:rgba(255,220,170,.15);--navbg:rgba(28,14,6,.85);--pat:rgba(255,160,60,.07);--shadow:rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+body{background:var(--bg2);color:var(--ink);font:400 1.06rem/1.65 Nunito,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navbg);backdrop-filter:blur(14px)}
+h1,h2,h3,.fd{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;line-height:1.1}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(60% 50% at 85% 0%,rgba(255,236,150,.5),transparent 70%),radial-gradient(55% 45% at 0% 100%,rgba(255,110,10,.45),transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2))}
+.bg::after{content:"";position:absolute;inset:-48px;background-image:linear-gradient(var(--pat) 3px,transparent 3px),linear-gradient(90deg,var(--pat) 3px,transparent 3px);background-size:48px 48px;animation:drift 50s linear infinite}
+@keyframes drift{to{transform:translate(48px,48px)}}
+@keyframes float{50%{transform:translateY(-16px) rotate(2deg)}}
+.skip{position:absolute;left:-999px;background:#fff;color:#000;padding:.6rem 1rem;z-index:99;border-radius:8px}.skip:focus{left:1rem;top:1rem}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #3b1d08}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--navbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;padding:.6rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1.45rem Fredoka,sans-serif;color:var(--ink);text-decoration:none}.brand svg{width:40px;height:40px}
+nav ul{display:flex;gap:.3rem;list-style:none;padding:0}
+nav a{display:block;padding:.5rem .95rem;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:.95rem;transition:background .2s}
+nav a:hover{background:rgba(255,255,255,.28)}
+.burger{display:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+main section{max-width:1180px;margin:auto;padding:5.5rem 1.2rem}
+.eyebrow{display:inline-block;font:800 .8rem Nunito;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--card);padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
+h2{font-size:clamp(2.1rem,5vw,3.4rem);margin-bottom:1rem;text-shadow:0 2px 0 rgba(255,255,255,.25)}
+.lead{color:var(--muted);max-width:56ch;font-size:1.12rem}
+#home{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2rem;min-height:calc(100svh - 70px);padding-top:3rem}
+h1{font-size:clamp(3.4rem,11vw,7.4rem);color:#fff4d6;letter-spacing:-.02em;text-shadow:0 1px 0 #f2b24a,0 2px 0 #e69a2a,0 3px 0 #d98a1f,0 4px 0 #b86a12,0 5px 0 #9a540a,0 6px 0 #7a3a08,0 16px 26px var(--shadow)}
+h1 span{color:#ffd24d}
+.tag{font-size:1.3rem;margin:1.2rem 0 1.8rem;max-width:30ch;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:1.1rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;border-radius:16px;border:0;font:700 1.08rem Fredoka,sans-serif;color:#fff;text-decoration:none;cursor:pointer;background:linear-gradient(var(--c1),var(--c2));box-shadow:0 6px 0 var(--edge),0 16px 24px -8px var(--shadow);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--edge),0 22px 28px -8px var(--shadow)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge),0 6px 10px -4px var(--shadow)}
+.btn svg{width:24px;height:24px;fill:currentColor}
+.dc{--c1:#6d79ff;--c2:#4752e8;--edge:#2c33a0}
+.join{--c1:#ffd24d;--c2:#ffa21f;--edge:#a85208;color:#3b1d08}
+.btn[disabled],.btn[disabled]:hover,.btn[disabled]:active{filter:grayscale(.6) brightness(.92);opacity:.85;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--edge)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--line);padding:.35rem .9rem;border-radius:999px;font-weight:800;font-size:.9rem;margin-top:1.4rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#ffb000;box-shadow:0 0 0 0 #ffb000;animation:ping 2s infinite}.on .dot{background:#35c46a}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}}
+.stage{position:relative;display:grid;place-items:center;perspective:900px}
+.logo{width:min(100%,440px);filter:drop-shadow(0 30px 30px var(--shadow));animation:float 7s ease-in-out infinite}
+.logo svg{width:100%;display:block;transform:translate3d(calc(var(--mx,0)*22px),calc(var(--my,0)*22px),0) rotateY(calc(var(--mx,0)*12deg)) rotateX(calc(var(--my,0)*-12deg));transition:transform .15s}
+.fl{position:absolute;font-size:2.6rem;filter:drop-shadow(0 8px 6px var(--shadow));animation:float 6s ease-in-out infinite}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 28px 40px -22px var(--shadow)}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out;will-change:transform}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about p+p{margin-top:1rem}
+.recipe{padding:2rem 2rem 1.6rem;background:repeating-linear-gradient(var(--card) 0 33px,var(--line) 33px 34px);border:2px dashed var(--org);rotate:2deg}
+.recipe h3{font-size:1.8rem;margin-bottom:.6rem}.recipe li{list-style:none;padding-left:1.8rem;position:relative}.recipe li::before{content:"🧇";position:absolute;left:0;font-size:.95rem}
+.recipe small{display:block;margin-top:.8rem;color:var(--muted);font-style:italic}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem;margin-top:2.2rem}
+.tile{padding:1.7rem;grid-column:span 2}.tile h3{font-size:1.45rem;margin:.5rem 0}.tile p{color:var(--muted)}
+.tile .ic{font-size:2.2rem}
+.tile.big{grid-column:span 4;background:linear-gradient(135deg,#ffcf4a,#ff9a24);color:#3b1d08;position:relative;overflow:hidden}.tile.big p{color:#5a2c0a}
+.tile.big::after{content:"🧇";position:absolute;right:-.8rem;bottom:-2rem;font-size:9rem;opacity:.35;rotate:-14deg}
+.tile:nth-child(3){background:var(--card2)}
+.com{display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;margin-top:2rem}
+.disc{background:linear-gradient(135deg,#6d79ff,#3d46d6);color:#fff;padding:2.4rem;position:relative;overflow:hidden;border-color:rgba(255,255,255,.25)}
+.disc h3{font-size:2.2rem;margin-bottom:.6rem}.disc p{max-width:38ch;margin-bottom:1.5rem;opacity:.95}
+.disc .big{position:absolute;right:-30px;top:-20px;width:240px;fill:rgba(255,255,255,.14);rotate:12deg}
+.disc .btn{--c1:#fff;--c2:#e9ecff;--edge:#9aa2f5;color:#3640c9}
+.find{padding:1.8rem;display:flex;flex-direction:column;gap:.8rem;justify-content:center}.find b{font-family:Fredoka,sans-serif;font-size:1.3rem}
+.find div{background:var(--card2);padding:.7rem 1rem;border-radius:14px;font-weight:800}
+.joinwrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2rem;align-items:center}
+.srv{padding:2.2rem;text-align:center}
+.addr{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:1.2rem 0;background:#1d0f06;color:#ffd24d;border-radius:16px;padding:.8rem 1rem;font:700 1.3rem ui-monospace,Menlo,Consolas,monospace;box-shadow:inset 0 4px 10px rgba(0,0,0,.6);flex-wrap:wrap}
+.addr button{font:700 .8rem Nunito;background:#ffd24d;border:0;border-radius:8px;padding:.35rem .7rem;cursor:pointer;color:#3b1d08}
+.note{font-size:.92rem;color:var(--muted);margin-top:1rem}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:1.2rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:1rem;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--ink);color:var(--card);font:700 1.6rem Fredoka;box-shadow:0 5px 0 #000}
+.steps b{font:600 1.25rem Fredoka}
+.faq{max-width:820px;margin:2rem auto 0;display:grid;gap:.9rem}
+details{padding:0;border-radius:20px}summary{cursor:pointer;padding:1.15rem 1.5rem;font:600 1.2rem Fredoka;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.6rem;line-height:1;transition:rotate .25s}details[open] summary::after{rotate:45deg}
+details p{padding:0 1.5rem 1.3rem;color:var(--muted)}
+footer{text-align:center;padding:3rem 1.2rem 4rem;color:var(--ink);font-weight:600}footer svg{width:56px;height:56px}footer small{display:block;opacity:.75;margin-top:.4rem}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 30px;background:#1d0f06;color:#ffd24d;padding:.8rem 1.3rem;border-radius:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60;font-weight:800}.toast.show{opacity:1;translate:-50% 0}
+@media (max-width:900px){
+ .burger{display:block}
+ nav ul{display:none;position:absolute;top:100%;left:1rem;right:1rem;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:.6rem;box-shadow:0 20px 30px -10px var(--shadow)}
+ nav.open ul{display:flex}
+ #home,.about,.com,.joinwrap{grid-template-columns:1fr}
+ #home{text-align:center;min-height:0}.tag{margin-inline:auto}.cta{justify-content:center}
+ .stage{order:-1;max-width:300px;margin:auto}
+ .tile,.tile.big{grid-column:span 6}
+ main section{padding:4rem 1.2rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd467"/><stop offset="1" stop-color="#f5962a"/></linearGradient>
+  <pattern id="wp" x="24" y="24" width="38" height="38" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="28" height="28" rx="8" fill="#c96a12" opacity=".5"/></pattern>
+  <symbol id="waffle" viewBox="0 0 200 200">
+   <rect x="12" y="14" width="176" height="176" rx="36" fill="#a8510c"/>
+   <rect x="12" y="8" width="176" height="176" rx="36" fill="url(#wg)" stroke="#b35a0a" stroke-width="5"/>
+   <rect x="24" y="20" width="152" height="152" rx="22" fill="url(#wp)"/>
+   <ellipse cx="100" cy="98" rx="54" ry="42" fill="#b4510b"/>
+   <rect x="60" y="112" width="13" height="34" rx="6.5" fill="#b4510b"/><rect x="128" y="116" width="13" height="24" rx="6.5" fill="#b4510b"/>
+   <rect x="74" y="72" width="52" height="42" rx="10" fill="#fff3a8" stroke="#f0c63a" stroke-width="3" transform="rotate(-8 100 93)"/>
+   <rect x="82" y="78" width="22" height="7" rx="3.5" fill="#fff" opacity=".7" transform="rotate(-8 100 93)"/>
+  </symbol>
+  <symbol id="dcg" viewBox="0 0 24 24"><path d="M4 5.5C7 3.5 9.5 3 12 3s5 .5 8 2.5c2 3 3 7.5 2.5 12.5-2 1.6-4 2.5-6 3l-1.2-2c-2.4.7-4.8.7-7.2 0l-1.2 2c-2-.5-4-1.4-6-3C.9 13 2 8.500 4 5.500z"/><circle cx="8.600" cy="12.500" r="2" fill="#4752e8"/><circle cx="15.400" cy="12.500" r="2" fill="#4752e8"/></symbol>
+ </defs>
+</svg>
+<div class="bg" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="bar">
+  <a class="brand" href="#home"><svg aria-hidden="true"><use href="#waffle"/></svg>WaffleSMP</a>
+  <nav id="nav" aria-label="Main">
+   <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Toggle menu">☰</button>
+   <ul id="menu"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#features">Features</a></li><li><a href="#community">Community</a></li><li><a href="#join">Join Us</a></li><li><a href="#faq">FAQ</a></li></ul>
+  </nav>
+ </div>
+</header>
+<main id="main">
+<section id="home">
+ <div>
+  <h1>Waffle<span>SMP</span></h1>
+  <p class="tag">Golden, crispy &amp; community-first. A cozy Eaglercraft survival world, served fresh in your browser.</p>
+  <div class="cta">
+   <a class="btn dc" href="https://discord.gg/YxjckvKUqb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#dcg"/></svg>Join our Discord</a>
+   <button class="btn join" data-join disabled aria-describedby="homeNote">🧇 Join Server</button>
+  </div>
+  <p class="pill" data-pill><span class="dot"></span><span id="homeNote"><span data-status>Coming Soon</span> · <code>wafflesmp.com</code></span></p>
+ </div>
+ <div class="stage" id="stage">
+  <span class="fl" style="left:2%;top:8%" data-d="40" aria-hidden="true">🍓</span>
+  <span class="fl" style="right:0;top:2%;animation-delay:-2s" data-d="-30" aria-hidden="true">🧈</span>
+  <span class="fl" style="left:6%;bottom:6%;animation-delay:-4s" data-d="60" aria-hidden="true">🍯</span>
+  <div class="logo"><svg role="img" aria-label="WaffleSMP waffle logo" viewBox="0 0 200 200"><use href="#waffle"/></svg></div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="about rv">
+  <div>
+   <span class="eyebrow">About</span>
+   <h2>Made with butter, built with friends.</h2>
+   <p class="lead">WaffleSMP is a Eaglercraft SMP: a shared survival world you can jump into straight from a browser tab. No big downloads, no gatekeeping, just a warm place to build, explore and hang out.</p>
+   <p class="lead">We’re putting the finishing touches on the server now, and the Discord is already open for everyone who wants a seat at the table.</p>
+  </div>
+  <div class="card recipe tilt">
+   <h3>The WaffleSMP Recipe</h3>
+   <ul><li>2 cups of survival gameplay</li><li>1 cup of friendly community</li><li>A big scoop of creativity</li><li>A pinch of friendly chaos</li><li>Butter, to taste</li></ul>
+   <small>Serves everyone. Best enjoyed warm.</small>
+  </div>
+ </div>
+</section>
+
+<section id="features">
+ <span class="eyebrow">Server Features</span>
+ <h2>What’s on the griddle</h2>
+ <p class="lead">Here’s what we’re aiming for at launch. Details will land in our Discord first.</p>
+ <div class="bento rv">
+  <article class="card tile big tilt"><div class="ic">🌐</div><h3>Play right in your browser</h3><p>Built for Eaglercraft, so you can hop in from almost anywhere without installing a launcher.</p></article>
+  <article class="card tile tilt"><div class="ic">⛏️</div><h3>Survival first</h3><p>Gather, build and thrive together in a shared world.</p></article>
+  <article class="card tile tilt"><div class="ic">🎉</div><h3>Community events</h3><p>Build contests, hunts and seasonal fun.</p></article>
+  <article class="card tile tilt"><div class="ic">🤝</div><h3>Friendly &amp; fair</h3><p>Clear rules and a welcoming staff team.</p></article>
+  <article class="card tile tilt"><div class="ic">💡</div><h3>Shaped by players</h3><p>Your suggestions help decide what we add next.</p></article>
+ </div>
+</section>
+
+<section id="community">
+ <span class="eyebrow">Community</span>
+ <h2>Pull up a chair</h2>
+ <div class="com rv">
+  <div class="card disc tilt">
+   <svg class="big" aria-hidden="true"><use href="#dcg"/></svg>
+   <h3>The WaffleSMP Discord</h3>
+   <p>Meet other players, catch launch announcements first, and share ideas for the server.</p>
+   <a class="btn" href="https://discord.gg/YxjckvKUqb" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#dcg"/></svg>Join our Discord</a>
+  </div>
+  <div class="card find tilt"><b>What you’ll find there</b><div>📣 Launch announcements</div><div>💬 Chat with players</div><div>🏗️ Ideas &amp; builds</div></div>
+ </div>
+</section>
+
+<section id="join">
+ <span class="eyebrow">Join Us</span>
+ <h2>Your seat is almost ready</h2>
+ <div class="joinwrap rv">
+  <div class="card srv tilt" data-pill>
+   <h3 class="fd" style="font-size:1.7rem">Eaglercraft Server</h3>
+   <p class="pill"><span class="dot"></span><span data-status>Coming Soon</span></p>
+   <div class="addr"><span>wafflesmp.com</span><button type="button" data-copy>Copy</button></div>
+   <button class="btn join" data-join disabled aria-describedby="joinNote">🧇 Join Server</button>
+   <p class="note" id="joinNote">The server isn’t open yet. We’ll unlock this button the moment it is.</p>
+  </div>
+  <ol class="steps">
+   <li><div><b>Join the Discord</b><br>That’s where launch news and updates will appear first.</div></li>
+   <li><div><b>Get ready</b><br>Open Eaglercraft in your browser and pick your username.</div></li>
+   <li><div><b>Hop on at launch</b><br>When the server goes live, add <code>wafflesmp.com</code> and come say hi.</div></li>
+  </ol>
+ </div>
+</section>
+
+<section id="faq">
+ <span class="eyebrow">FAQ</span>
+ <h2>Quick answers</h2>
+ <div class="faq rv">
+  <details class="card"><summary>Is the server online right now?</summary><p>Not yet. The address is wafflesmp.com, but the server is marked Coming Soon until it’s officially ready.</p></details>
+  <details class="card"><summary>What is Eaglercraft?</summary><p>Eaglercraft is a way of playing Minecraft-style multiplayer directly in your web browser, with no launcher needed.</p></details>
+  <details class="card"><summary>How do I find out when it launches?</summary><p>Join our Discord. Every launch update will be posted there first.</p></details>
+  <details class="card"><summary>Can I suggest ideas?</summary><p>Please do. Share them in the Discord and help shape the server.</p></details>
+  <details class="card"><summary>Is WaffleSMP affiliated with Mojang or Microsoft?</summary><p>No. WaffleSMP is an independent fan community.</p></details>
+ </div>
+</section>
+</main>
+<footer>
+ <svg aria-hidden="true"><use href="#waffle"/></svg>
+ <p class="fd" style="font-size:1.4rem">WaffleSMP</p>
+ <small>© 2026 WaffleSMP · Not affiliated with Mojang or Microsoft.</small>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== CONFIG: set serverReady to true when the server is officially open ===== */
+const CONFIG={serverReady:false,address:"wafflesmp.com"};
+
+const $=(s,c=document)=>[...c.querySelectorAll(s)];
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2400)};
+const copy=async()=>{try{await navigator.clipboard.writeText(CONFIG.address);toast("Copied "+CONFIG.address)}catch(e){toast("Server address: "+CONFIG.address)}};
+
+/* Server status */
+$("[data-status]").forEach(e=>e.textContent=CONFIG.serverReady?"Online":"Coming Soon");
+$("[data-pill]").forEach(e=>e.classList.toggle("on",CONFIG.serverReady));
+$("[data-join]").forEach(b=>{
+ if(CONFIG.serverReady){b.disabled=false;b.removeAttribute("aria-describedby");b.addEventListener("click",()=>{copy();toast("Address copied. Add it in Eaglercraft!")})}
+});
+$("[data-copy]").forEach(b=>b.addEventListener("click",copy));
+
+/* Mobile nav */
+const nav=document.getElementById("nav"),burger=nav.querySelector(".burger");
+const setNav=o=>{nav.classList.toggle("open",o);burger.setAttribute("aria-expanded",o)};
+burger.addEventListener("click",()=>setNav(!nav.classList.contains("open")));
+$("#menu a").forEach(a=>a.addEventListener("click",()=>setNav(false)));
+addEventListener("keydown",e=>{if(e.key==="Escape")setNav(false)});
+
+/* Reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$(".rv").forEach(e=>io.observe(e));
+
+/* 3D tilt + hero parallax (skipped for touch and reduced motion) */
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches||matchMedia("(pointer:coarse)").matches;
+if(!calm){
+ $(".tilt").forEach(c=>{
+  c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();
+   c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");
+   c.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*10+"deg")});
+  c.addEventListener("pointerleave",()=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")});
+ });
+ const st=document.getElementById("stage");
+ addEventListener("pointermove",e=>{st.style.setProperty("--mx",(e.clientX/innerWidth-.5).toFixed(3));st.style.setProperty("--my",(e.clientY/innerHeight-.5).toFixed(3))});
+}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ const fl=$(".fl");let tick=false;
+ addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{fl.forEach(f=>f.style.translate="0 "+(scrollY*f.dataset.d/300)+"px");tick=false})},{passive:true});
+}
+</script>
+</body>
+</html>
